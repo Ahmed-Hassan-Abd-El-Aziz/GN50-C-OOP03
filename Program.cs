@@ -171,5 +171,69 @@ internal class Program
         public string PhoneNumber { get; }
     }
     #endregion
+    #region Requirement 6
+    // 6 Update DeliveryCenter ●​ Keep: the Shipment array, AddShipment(), RemoveShipment(), and
+    // both indexers — all reused from Assignment 02. Modify PrintAllShipments() to loop through the
+    // array and simply call shipment.PrintShipment(); — no manual type-checking. That single call
+    // resolving to a different method per object is dynamic binding. Figure 3 — Dynamic binding:
+    // one call, resolved per object at runtime.
+    public class DeliveryCenter
+    {
+        private const int Capacity = 20;
+        private readonly Shipment[] _shipments = new Shipment[Capacity];
+        private int _count;
+    
+        public DeliveryCenter(string centerName) => CenterName = centerName;
+    
+        public string CenterName { get; }
+        public Driver? AssignedDriver { get; set; }
+        public int Count => _count;
+    
+        public Shipment this[int index] => _shipments[index];
+    
+        public Shipment this[string trackingCode]
+        {
+            get
+            {
+                for (int i = 0; i < _count; i++)
+                    if (_shipments[i].TrackingCode == trackingCode)
+                        return _shipments[i];
+                throw new KeyNotFoundException($"No shipment with tracking code {trackingCode}.");
+            }
+        }
+    
+        public bool AddShipment(Shipment shipment)
+        {
+            if (_count >= Capacity) return false;
+            _shipments[_count++] = shipment;
+            return true;
+        }
+    
+        public bool RemoveShipment(string trackingCode)
+        {
+            for (int i = 0; i < _count; i++)
+            {
+                if (_shipments[i].TrackingCode != trackingCode) continue;
+                for (int j = i; j < _count - 1; j++) _shipments[j] = _shipments[j + 1];
+                _shipments[--_count] = null!;
+                return true;
+            }
+            return false;
+        }
+    
+        // Dynamic binding: one call, resolved per object at runtime.
+        public void PrintAllShipments()
+        {
+            Console.WriteLine("==========================================");
+            Console.WriteLine(" Delivery Center");
+            Console.WriteLine("==========================================");
+            if (AssignedDriver is not null)
+                Console.WriteLine($" Driver : {AssignedDriver.FullName}");
+            Console.WriteLine(" ------------------------------------------");
+            for (int i = 0; i < _count; i++)
+                _shipments[i].PrintShipment();
+        }
+    }
+    #endregion
 
 }
