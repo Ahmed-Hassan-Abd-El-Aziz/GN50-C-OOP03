@@ -279,7 +279,65 @@ internal class Program
     }
     #endregion
 
+    #region Requirement 10
+    // 10 Main() Checklist ☐ a. Create a Driver. ☐ b. Create a DeliveryCenter. ☐ c. Assign the
+    // Driver to the DeliveryCenter. ☐ d. Create one StandardShipment. ☐ e. Create one
+    // ExpressShipment. ☐ f. Create one InternationalShipment. ☐ g. Add all shipments to the
+    // DeliveryCenter. ☐ h. Print all shipments using PrintAllShipments(). ☐ i. Call
+    // DeliveryHelper.PrintShipmentDetails() for each shipment. ☐ j. Demonstrate both versions of
+    // UpdateWeight(). ☐ k. Build a Shipment[] holding mixed types and print all of them in a loop.
+    // ☐ l. Demonstrate the sealed class and sealed method (comments or code). Expected Output
+    // ========================================== Delivery Center
+    // ========================================== Driver : Ahmed Mohamed
+    // ------------------------------------------ Standard Shipment Tracking Code : SH001
+    // Description : Laptop Weight : 3 KG Delivery Fee : 80 EGP Estimated Cost: 95 EGP
+    // ------------------------------------------ Express Shipment Tracking Code : SH002 Description
+    // : Mobile Phone Weight : 2 KG Delivery Fee : 60 EGP Extra Fee : 30 EGP Estimated Cost: 100 EGP
+    // ------------------------------------------ International Shipment Tracking Code : SH003
+    // Description : Television Weight : 8 KG Delivery Fee : 120 EGP Destination Country : Germany
+    // Customs Fee : 100 EGP Estimated Cost : 260 EGP ==========================================
+    // Printing Using DeliveryHelper... Standard Shipment Printed Successfully. Express Shipment
+    // Printed Successfully. International Shipment Printed Successfully.
+    // ========================================== Updating Weight... Original Weight : 3 KG Updated
+    // Weight : 5 KG Updated Weight After Packing : 5.5 KG
+    // ========================================== Printing Using Shipment[]... Standard Shipment...
+    // Express Shipment... International Shipment... ==========================================
     static void Main(string[] args)
     {
+        var driver = new Driver(7, "Ahmed Mohamed", "01000000000");
+        var center = new DeliveryCenter("Alexandria Center") { AssignedDriver = driver };
+    
+        var standard = new StandardShipment("SH001", "Laptop", 3m, 80m, new DeliveryAddress("Alexandria", "Corniche", 12));
+        var express = new ExpressShipment("SH002", "Mobile Phone", 2m, 60m, new DeliveryAddress("Cairo", "Nasr City", 8), 20m);
+        var international = new InternationalShipment("SH003", "Spare parts", 4m, 100m, new DeliveryAddress("Dubai", "Sheikh Zayed Rd", 5), "UAE", 150m);
+        center.AddShipment(standard);
+        center.AddShipment(express);
+        center.AddShipment(international);
+    
+        center.PrintAllShipments();
+    
+        Console.WriteLine("\nHelper on each shipment:");
+        for (int i = 0; i < center.Count; i++)
+            DeliveryHelper.PrintShipmentDetails(center[i]);
+    
+        Console.WriteLine("\nUpdateWeight, both overloads:");
+        standard.UpdateWeight(4m);
+        Console.WriteLine($"  after UpdateWeight(4): {standard.Weight} kg");
+        standard.UpdateWeight(4m, 1.5m);
+        Console.WriteLine($"  after UpdateWeight(4, 1.5): {standard.Weight} kg");
+    
+        Console.WriteLine("\nMixed array, dynamic binding:");
+        Shipment[] mixed = { standard, express, international, new CompletedShipment("SH004", "Documents", 0.5m, 20m, new DeliveryAddress("Giza", "Dokki", 3)) };
+        foreach (Shipment shipment in mixed)
+            shipment.PrintShipment();
+    
+        Console.WriteLine("\nSealed method:");
+        var priority = new PriorityInternationalShipment("SH005", "Medical supplies", 2m, 90m, new DeliveryAddress("Riyadh", "Olaya", 9), "KSA", 200m);
+        Console.WriteLine(priority.GenerateCustomsReport());
+    
+        Console.WriteLine("\nCosts per type:");
+        ShowCosts();
     }
+    #endregion
+
 }
