@@ -4,6 +4,63 @@ namespace GN50_C_OOP03;
 // requirement inside a #region with the requirement text from the sheet above it.
 internal class Program
 {
+    #region Requirement 1
+    // 1 Update the Shipment Class Keep every member from Assignment 02, then make two members
+    // polymorphic: Member Change EstimatedCost Convert to a virtual property so each derived class
+    // can calculate its own cost. PrintShipment() Convert to a virtual method. Every child class
+    // will override it. Method Overloading — add two versions of the weight-update method: #
+    // Behavior 1 Updates the shipment weight. 2 Updates the shipment weight after adding the extra
+    // packing weight.
+    public class Shipment
+    {
+        private string _trackingCode = string.Empty;
+        private string _description = string.Empty;
+        private decimal _weight;
+        private decimal _deliveryFee;
+    
+        public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
+        {
+            if (string.IsNullOrWhiteSpace(trackingCode)) throw new ArgumentException("Tracking code cannot be empty.");
+            if (weight <= 0) throw new ArgumentException("Weight must be greater than zero.");
+            if (deliveryFee < 0) throw new ArgumentException("Delivery fee cannot be negative.");
+            _trackingCode = trackingCode;
+            _description = description ?? string.Empty;
+            _weight = weight;
+            _deliveryFee = deliveryFee;
+            Destination = destination;
+        }
+    
+        public string TrackingCode => _trackingCode;
+        public string Description => _description;
+        public decimal Weight => _weight;
+        public decimal DeliveryFee => _deliveryFee;
+        public DeliveryAddress Destination { get; }
+    
+        public virtual decimal EstimatedCost => _deliveryFee + (_weight * 5);
+    
+        public virtual void PrintShipment()
+        {
+            Console.WriteLine($"  {TrackingCode} | {Description} | {_weight} kg | fee {_deliveryFee:N2} | cost {EstimatedCost:N2}");
+        }
+    
+        public void UpdateWeight(decimal newWeight)
+        {
+            if (newWeight <= 0) throw new ArgumentException("Weight must be greater than zero.");
+            _weight = newWeight;
+        }
+    
+        public void UpdateWeight(decimal newWeight, decimal extraPackingWeight)
+        {
+            UpdateWeight(newWeight + extraPackingWeight);
+        }
+    
+        public void UpdateDeliveryFee(decimal newFee)
+        {
+            if (newFee >= 0) _deliveryFee = newFee;
+        }
+    }
+    #endregion
+
     static void Main(string[] args)
     {
     }
