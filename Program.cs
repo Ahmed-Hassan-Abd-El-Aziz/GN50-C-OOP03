@@ -251,6 +251,17 @@ internal class Program
     }
     #endregion
 
+    #region Requirement 8
+    // 8 Sealed Class Create CompletedShipment, inheriting from Shipment, and mark the class sealed.
+    public sealed class CompletedShipment : Shipment
+    {
+        public CompletedShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
+            : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+        }
+    }
+    #endregion
+
     static void Main(string[] args)
     {
     }
