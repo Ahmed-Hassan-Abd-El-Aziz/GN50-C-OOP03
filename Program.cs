@@ -105,6 +105,20 @@ internal class Program
     }
     #endregion
 
+    #region Requirement 3
+    // 3 Override EstimatedCost Class Formula StandardShipment uses the inherited calculation,
+    // unmodified ExpressShipment DeliveryFee + (Weight × 5) + ExtraFee InternationalShipment
+    // DeliveryFee + (Weight × 5) + CustomsFee
+    // The three overrides live in the classes declared above. This method puts them side by side.
+    public static void ShowCosts()
+    {
+        var standard = new StandardShipment("SH001", "Laptop", 3m, 80m, new DeliveryAddress("Alexandria", "Corniche", 12));
+        var express = new ExpressShipment("SH002", "Mobile Phone", 2m, 60m, new DeliveryAddress("Cairo", "Nasr City", 8), 20m);
+        var international = new InternationalShipment("SH003", "Spare parts", 4m, 100m, new DeliveryAddress("Dubai", "Sheikh Zayed Rd", 5), "UAE", 150m);
+        Console.WriteLine($"  standard {standard.EstimatedCost:N2} | express {express.EstimatedCost:N2} | international {international.EstimatedCost:N2}");
+    }
+    #endregion
+
     static void Main(string[] args)
     {
     }
