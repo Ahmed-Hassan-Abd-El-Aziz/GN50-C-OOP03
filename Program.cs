@@ -262,6 +262,23 @@ internal class Program
     }
     #endregion
 
+    #region Requirement 9
+    // 9 Sealed Method In InternationalShipment, add a virtual GenerateCustomsReport(). In
+    // PriorityInternationalShipment (inherits from InternationalShipment), override it and mark
+    // that override sealed.
+    public class PriorityInternationalShipment : InternationalShipment
+    {
+        public PriorityInternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee,
+            DeliveryAddress destination, string destinationCountry, decimal customsFee)
+            : base(trackingCode, description, weight, deliveryFee, destination, destinationCountry, customsFee)
+        {
+        }
+    
+        // The override is sealed: nothing below this class can change the report again.
+        public sealed override string GenerateCustomsReport() => $"  customs report for {TrackingCode}: {CustomsFee:N2} to {DestinationCountry}";
+    }
+    #endregion
+
     static void Main(string[] args)
     {
     }
