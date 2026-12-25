@@ -61,6 +61,50 @@ internal class Program
     }
     #endregion
 
+    #region Requirement 2
+    // 2 Constructor Chaining Every derived class calls the base Shipment constructor with base(...)
+    // instead of repeating its initialization code. Derived Class Must chain to StandardShipment
+    // base(...) → Shipment ExpressShipment base(...) → Shipment InternationalShipment base(...) →
+    // Shipment Figure 1 — Class hierarchy: inheritance, and where the sealed class/method sit.
+    public class StandardShipment : Shipment
+    {
+        public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
+            : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+        }
+    }
+    
+    public class ExpressShipment : Shipment
+    {
+        public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee)
+            : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+            if (extraFee < 0) throw new ArgumentException("Extra fee cannot be negative.");
+            ExtraFee = extraFee;
+        }
+    
+        public decimal ExtraFee { get; }
+    }
+    
+    public class InternationalShipment : Shipment
+    {
+        public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee,
+            DeliveryAddress destination, string destinationCountry, decimal customsFee)
+            : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+            if (string.IsNullOrWhiteSpace(destinationCountry)) throw new ArgumentException("Destination country cannot be empty.");
+            if (customsFee < 0) throw new ArgumentException("Customs fee cannot be negative.");
+            DestinationCountry = destinationCountry;
+            CustomsFee = customsFee;
+        }
+    
+        public string DestinationCountry { get; }
+        public decimal CustomsFee { get; }
+
+        public virtual string GenerateCustomsReport() => $"  customs report for {TrackingCode}: {CustomsFee:N2} to {DestinationCountry}";
+    }
+    #endregion
+
     static void Main(string[] args)
     {
     }
