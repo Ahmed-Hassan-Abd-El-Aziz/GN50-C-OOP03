@@ -116,5 +116,22 @@ internal class Program
         Console.WriteLine($"  standard {standard.EstimatedCost:N2} | express {express.EstimatedCost:N2} | international {international.EstimatedCost:N2}");
     }
     #endregion
+    #region Requirement 4
+    // 4 Override PrintShipment() Every derived class overrides PrintShipment(). Base fields are
+    // inherited; each row below is additional to the base set. Field Standard Express International
+    // Tracking / Description / Weight / Delivery ✓ ✓ ✓ Fee Estimated Cost ✓ ✓ ✓ Extra Fee — ✓ —
+    // Destination Country — — ✓ Customs Fee — — ✓
+    public static void ShowPrinting()
+    {
+        Shipment[] mixed =
+        {
+            new StandardShipment("SH001", "Laptop", 3m, 80m, new DeliveryAddress("Alexandria", "Corniche", 12)),
+            new ExpressShipment("SH002", "Mobile Phone", 2m, 60m, new DeliveryAddress("Cairo", "Nasr City", 8), 20m),
+            new InternationalShipment("SH003", "Spare parts", 4m, 100m, new DeliveryAddress("Dubai", "Sheikh Zayed Rd", 5), "UAE", 150m)
+        };
+        foreach (Shipment shipment in mixed)
+            shipment.PrintShipment();
+    }
+    #endregion
 
 }
