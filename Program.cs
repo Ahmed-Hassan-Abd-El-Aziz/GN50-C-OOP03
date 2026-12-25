@@ -133,5 +133,43 @@ internal class Program
             shipment.PrintShipment();
     }
     #endregion
+    #region Requirement 5
+    // 5 Class Relationships Aggregation — create a Driver class (DriverId, FullName, PhoneNumber),
+    // then add a Driver property to DeliveryCenter. The driver must be able to exist independently
+    // of the delivery center. Composition — every Shipment owns exactly one DeliveryAddress. It
+    // cannot outlive its shipment. Figure 2 — Aggregation (Driver) vs. Composition
+    // (DeliveryAddress).
+    // Composition: a shipment owns exactly one DeliveryAddress.
+    public class DeliveryAddress
+    {
+        public DeliveryAddress(string city, string street, int buildingNumber)
+        {
+            City = city;
+            Street = street;
+            BuildingNumber = buildingNumber;
+        }
+    
+        public string City { get; }
+        public string Street { get; }
+        public int BuildingNumber { get; }
+    
+        public string GetFullAddress() => $"{BuildingNumber} {Street}, {City}";
+    }
+    
+    // Aggregation: the driver exists independently of the center.
+    public class Driver
+    {
+        public Driver(int driverId, string fullName, string phoneNumber)
+        {
+            DriverId = driverId;
+            FullName = fullName;
+            PhoneNumber = phoneNumber;
+        }
+    
+        public int DriverId { get; }
+        public string FullName { get; }
+        public string PhoneNumber { get; }
+    }
+    #endregion
 
 }
